@@ -1,7 +1,39 @@
 from django.contrib import admin
 from django.urls import path, include
+from django.http import HttpResponse
+
+def home(request):
+    html = """
+    <html><head><meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Katapult Music - Distribute Your Music Worldwide</title>
+    <style>
+    body{font-family:sans-serif;margin:0;background:#000;color:#fff;text-align:center}
+    .hero{padding:50px 20px;background:linear-gradient(180deg,#ff6a00,#000)}
+    h1{font-size:36px;margin:10px}.btn{display:inline-block;background:#fff;color:#000;padding:15px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin:10px}
+    .btn2{background:#ff6a00;color:#fff}.card{background:#111;margin:15px;padding:20px;border-radius:15px;text-align:left}
+    .price{border:2px solid #ff6a00}
+    </style></head><body>
+    <div class='hero'>
+    <h1>🚀 KATAPULT MUSIC</h1>
+    <h1>Distribute Your Music Worldwide.</h1>
+    <p>From Lagos to the World.</p>
+    <a class='btn' href='https://wa.me/2349052332995?text=Hello%20Katapult,%20I%20want%20to%20submit%20my%20music'>Submit Your Music on WhatsApp</a><br>
+    <a class='btn btn2' href='/admin/'>Artist Login</a>
+    </div>
+    <div class='card'><h2>🎵 Your Music Everywhere</h2><p>Spotify | Apple Music | Boomplay | Audiomack | YouTube Music | TikTok</p></div>
+    <div class='card'><h2>How e work</h2><p>1. Chat us on WhatsApp<br>2. Send your song + cover art<br>3. We distribute, you get paid</p></div>
+    <div class='card price'><h2>Starter - $13</h2><p>1 Single • All major stores • 100% royalties</p></div>
+    <div class='card price'><h2>Pro - $35</h2><p>1 Album / EP • All stores + TikTok • Priority support</p></div>
+    <div class='card price'><h2>Label - $50</h2><p>Multi-artist • Multiple releases • Label support</p></div>
+    <div class='card'><h2>Why Katapult?</h2><p>✅ Fast delivery<br>✅ You keep 100% royalties<br>✅ Built for Naija artists</p></div>
+    <p>WhatsApp: 0905 233 2995<br>katapultmusic.com</p>
+    <p><a href='/admin/' style='color:#ff6a00'>Admin</a> | <a href='/api/' style='color:#ff6a00'>API</a></p>
+    </body></html>
+    """
+    return HttpResponse(html)
 
 urlpatterns = [
+    path('', home),
     path('admin/', admin.site.urls),
     path('api/', include('core.urls')),
 ]
