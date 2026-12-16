@@ -22,9 +22,9 @@ def home(request):
     </div>
     <div class='card'><h2>🎵 Your Music Everywhere</h2><p>Spotify | Apple Music | Boomplay | Audiomack | YouTube Music | TikTok</p></div>
     <div class='card'><h2>How e work</h2><p>1. Chat us on WhatsApp<br>2. Send your song + cover art<br>3. We distribute, you get paid</p></div>
-    <div class='card price'><h2>Starter - $13</h2><p>1 Single • All major stores • 100% royalties</p></div>
-    <div class='card price'><h2>Pro - $35</h2><p>1 Album / EP • All stores + TikTok • Priority support</p></div>
-    <div class='card price'><h2>Label - $50</h2><p>Multi-artist • Multiple releases • Label support</p></div>
+    <div class='card price'><h2>Starter - ₦20,000 ($13)</h2><p>1 Single • All major stores • 100% royalties</p></div>
+    <div class='card price'><h2>Pro - ₦50,000 ($35)</h2><p>1 Album / EP • All stores + TikTok • Priority support</p></div>
+    <div class='card price'><h2>Label - ₦75,000 ($50)</h2><p>Multi-artist • Multiple releases • Label support</p></div>
     <div class='card'><h2>Why Katapult?</h2><p>✅ Fast delivery<br>✅ You keep 100% royalties<br>✅ Built for Naija artists</p></div>
     <p>WhatsApp: 0905 233 2995<br>katapultmusic.com</p>
     <p><a href='/admin/' style='color:#ff6a00'>Admin</a> | <a href='/api/' style='color:#ff6a00'>API</a></p>
