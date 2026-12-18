@@ -2,7 +2,14 @@ from django.contrib import admin
 from django.urls import path, include
 from django.http import HttpResponse
 
+‎from django.utils.html import escape
+
+from core.models import Post
+
 def home(request):
+    posts_html=''
+    for p in Post.objects.all():
+    
     html = """
     <html><head><meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Katapult Music - Distribute Your Music Worldwide</title>
