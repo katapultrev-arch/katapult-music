@@ -9,6 +9,7 @@ from core.models import Post
 def home(request):
     posts_html=''
     for p in Post.objects.all():
+        posts_html+=escape(p.title)
     
     html = """
     <html><head><meta name='viewport' content='width=device-width, initial-scale=1'>
