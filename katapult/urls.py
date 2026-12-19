@@ -8,7 +8,7 @@ from core.models import Post
 def home(request):
     posts_html=''
     for p in Post.objects.all():
-        posts_html+=escape(p.title)
+        posts_html+="<div style='background:#111;color:#fff;padding:15px;margin:15px;border-radius:12px;text-align:left'><h2 style='color:#f5c518'>"+escape(p.title)+"</h2><p>"+escape(p.content)+"</p></div>"
     
     html = """
     <html><head><meta name='viewport' content='width=device-width, initial-scale=1'>
