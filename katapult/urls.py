@@ -38,7 +38,7 @@ def home(request):
     <p><a href='/admin/' style='color:#ff6a00'>Admin</a> | <a href='/api/' style='color:#ff6a00'>API</a></p>
     </body></html>
     """
-    return HttpResponse(html)
+    return HttpResponse(html+posts_html)
 
 urlpatterns = [
     path('', home),
