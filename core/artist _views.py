@@ -1,0 +1,69 @@
+from django.shortcuts import redirect
+from django.http import HttpResponse
+from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+from django.middleware.csrf import get_token
+from core.models import Profile
+
+def page(request, title, body):
+    return HttpResponse(f"""<html><head><meta name='viewport' content='width=device-width,initial-scale=1'>
+    <style>body{{background:#000;color:#fff;font-family:Arial;padding:20px;text-align:center}}
+    input{{width:90%;padding:14px;margin:8px;border-radius:10px;border:none}}
+    button{{background:#ff6a00;color:#fff;padding:14px 30px;border:none;border-radius:30px;font-weight:bold}}
+    a{{color:#ff6a00}}</style></head><body>
+    <h1>🚀 KATAPULT</h1><h2>{title}</h2>{body}</body></html>""")
+
+def artist_signup(request):
+    error = ""
+    if request.method == "POST":
+        username = request.POST["username"].strip()
+        email = request.POST["email"].strip()
+        artist_name = request.POST["artist_name"].strip()
+        password = request.POST["password"]
+        if User.objects.filter(username=username).exists():
+            error = "<p>Username don already exist</p>"
+        else:
+            user = User.objects.create_user(username=username, email=email, password=password)
+            Profile.objects.create(user=user, display_name=artist_name)
+            login(request, user)
+            return redirect("/artist/dashboard/")
+    body = f"""{error}<form method='post'>
+    <input type='hidden' name='csrfmiddlewaretoken' value='{get_token(request)}'>
+    <input name='artist_name' placeholder='Artist Name' required><br>
+    <input name='username' placeholder='Username' required><br>
+    <input name='email' type='email' placeholder='Email' required><br>
+    <input name='password' type='password' placeholder='Password' required><br>
+    <button>Create Artist Account</button></form>
+    <p>Already get account? <a href='/artist/login/'>Login</a></p>"""
+    return page(request, "Artist Signup", body)
+
+def artist_login(request):
+    error = ""
+    if request.method == "POST":
+        user = authenticate(username=request.POST["username"], password=request.POST["password"])
+        if user:
+            login(request, user)
+            return redirect("/artist/dashboard/")
+        error = "<p>Wrong username or password</p>"
+    body = f"""{error}<form method='post'>
+    <input type='hidden' name='csrfmiddlewaretoken' value='{get_token(request)}'>
+    <input name='username' placeholder='Username' required><br>
+    <input name='password' type='password' placeholder='Password' required><br>
+    <button>Login</button></form>
+    <p>New artist? <a href='/artist/signup/'>Create account</a></p>"""
+    return page(request, "Artist Login", body)
+
+@login_required(login_url="/artist/login/")
+def artist_dashboard(request):
+    profile = Profile.objects.filter(user=request.user).first()
+    name = profile.display_name if profile and profile.display_name else request.user.username
+    body = f"""<p>Welcome, <b>{name}</b> 🎵</p>
+    <p>Your releases go show here.</p>
+    <p><a href='https://wa.me/2349052332995?text=Hello%20Katapult,%20I%20want%20to%20submit%20my%20music'>Submit Your Music on WhatsApp</a></p>
+    <p><a href='/artist/logout/'>Logout</a></p>"""
+    return page(request, "Artist Dashboard", body)
+
+def artist_logout(request):
+    logout(request)
+    return redirect("/")
