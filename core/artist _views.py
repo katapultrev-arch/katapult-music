@@ -25,7 +25,7 @@ def artist_signup(request):
             error = "<p>Username don already exist</p>"
         else:
             user = User.objects.create_user(username=username, email=email, password=password)
-            Profile.objects.create(user=user, display_name=artist_name)
+            Profile.objects.create(user=user,)
             login(request, user)
             return redirect("/artist/dashboard/")
     body = f"""{error}<form method='post'>
