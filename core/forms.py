@@ -1,3 +1,7 @@
 from django import forms
+from .models import MusicSubmission
 
-# Forms go here
+class MusicSubmissionForm(forms.ModelForm):
+    class Meta:
+        model = MusicSubmission
+        fields = ["title", "genre", "audio", "cover"]
