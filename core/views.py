@@ -52,5 +52,4 @@ class MusicSubmissionViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
     parser_classes = [MultiPartParser, FormParser]
 
-    def perform_create(self, serializer):
-serializer.save(artist=self.request.user)
+    def perform_create(self, serializer):serializer.save(artist=self.request.user)
