@@ -25,7 +25,7 @@ def home(request):
     <h1>🚀 KATAPULT MUSIC</h1>
     <h1>Distribute Your Music Worldwide.</h1>
     <p>From Lagos to the World.</p>
-    <a class='btn' href='https://wa.me/2349052332995?text=Hello%20Katapult,%20I%20want%20to%20submit%20my%20music'>Submit Your Music on WhatsApp</a><br>
+    <a class='btn' href='/artist/signup/'>Submit Your Music</a><br>
     <a class='btn btn2' href='/artist/login/'>Artist Login</a>
     </div>
     <div class='card'><h2>🎵 Your Music Everywhere</h2><p>Spotify | Apple Music | Boomplay | Audiomack | YouTube Music | TikTok</p></div>
