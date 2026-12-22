@@ -26,7 +26,7 @@ def home(request):
     <h1>Distribute Your Music Worldwide.</h1>
     <p>From Lagos to the World.</p>
     <a class='btn' href='https://wa.me/2349052332995?text=Hello%20Katapult,%20I%20want%20to%20submit%20my%20music'>Submit Your Music on WhatsApp</a><br>
-    <a class='btn btn2' href='/admin/'>Artist Login</a>
+    <a class='btn btn2' href='/artist/login/'>Artist Login</a>
     </div>
     <div class='card'><h2>🎵 Your Music Everywhere</h2><p>Spotify | Apple Music | Boomplay | Audiomack | YouTube Music | TikTok</p></div>
     <div class='card'><h2>How e work</h2><p>1. Chat us on WhatsApp<br>2. Send your song + cover art<br>3. We distribute, you get paid</p></div>
