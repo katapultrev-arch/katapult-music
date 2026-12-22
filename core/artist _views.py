@@ -57,7 +57,7 @@ def artist_login(request):
 @login_required(login_url="/artist/login/")
 def artist_dashboard(request):
     profile = Profile.objects.filter(user=request.user).first()
-    name = profile.display_name if profile and profile.display_name else request.user.username
+    name =request.user.first_name or request.user.username
     body = f"""<p>Welcome, <b>{name}</b> 🎵</p>
     <p>Your releases go show here.</p>
     <p><a href='https://wa.me/2349052332995?text=Hello%20Katapult,%20I%20want%20to%20submit%20my%20music'>Submit Your Music on WhatsApp</a></p>
