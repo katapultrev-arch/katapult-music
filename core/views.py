@@ -1,3 +1,7 @@
+from rest_framework import permissions
+from rest_framework.parsers import MultiPartParser, FormParser
+from .models import MusicSubmission
+from .serializers import MusicSubmissionSerializer
 from rest_framework import viewsets
 from rest_framework.decorators import api_view,permission_classes
 from rest_framework.response import Response
@@ -41,3 +45,12 @@ def login_view(request):
     if user is None:
         return Response({'error': 'wrong username or password'}, status=400)
     return Response({'message': 'login ok', 'username': user.username})
+
+class MusicSubmissionViewSet(viewsets.ModelViewSet):
+    queryset = MusicSubmission.objects.all().order_by("-created_at")
+    serializer_class = MusicSubmissionSerializer
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def perform_create(self, serializer):
+serializer.save(artist=self.request.user)
