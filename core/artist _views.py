@@ -24,7 +24,7 @@ def artist_signup(request):
         if User.objects.filter(username=username).exists():
             error = "<p>Username don already exist</p>"
         else:
-            user = User.objects.create_user(username=username, email=email, password=password)
+            user = User.objects.create_user(username=username, email=email, password=password,first_name=artist_name)
             Profile.objects.create(user=user,)
             login(request, user)
             return redirect("/artist/dashboard/")
@@ -66,4 +66,4 @@ def artist_dashboard(request):
 
 def artist_logout(request):
     logout(request)
-    return redirect("/")
+    return redirect("/artist/login/")
