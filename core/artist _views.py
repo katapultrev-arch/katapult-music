@@ -67,3 +67,11 @@ def artist_dashboard(request):
 def artist_logout(request):
     logout(request)
     return redirect("/artist/login/")
+
+@login_required(login_url="/artist/login/")
+def artist_upload(request):
+    from core.models import MusicSubmission
+    if request.method == "POST":
+        MusicSubmission.objects.create(artist=request.user, title=request.POST.get("title",""), genre=request.POST.get("genre",""), audio=request.FILES.get("audio"), cover=request.FILES.get("cover"))
+        return redirect("/artist/dashboard/")
+    return page(request, "Upload Music", f"<form method='post' enctype='multipart/form-data'><input type='hidden' name='csrfmiddlewaretoken' value='{get_token(request)}'><input name='title' placeholder='Song Title' required><input name='genre' placeholder='Genre'><p>Audio</p><input type='file' name='audio' accept='audio/*' required><p>Cover Art</p><input type='file' name='cover' accept='image/*'><br><button>Submit Music</button></form>")
