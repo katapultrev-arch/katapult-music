@@ -4,7 +4,7 @@ from django.http import HttpResponse
 from django.utils.html import escape
 
 from core.models import Post
-from core.artist_views import artist_signup,artist_login, artist_dashboard, artist_logout
+from core.artist_views import artist_signup,artist_login, artist_dashboard, artist_logout, artist_upload
 
 def home(request):
     posts_html=''
@@ -49,4 +49,5 @@ urlpatterns = [
     path('artist/login/', artist_login),
     path('artist/dashboard/', artist_dashboard),
     path('artist/logout/', artist_logout),
+    path('artist/upload/', artist_upload),
 ]
