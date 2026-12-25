@@ -15,4 +15,4 @@ class MusicSubmissionSerializer(serializers.ModelSerializer):
     class Meta:
         model = MusicSubmission
         fields = "__all__"
-        read_only_fields = ["artist", "created_at"]
+        read_only_fields = ["artist", "created_at", "status"]
