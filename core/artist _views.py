@@ -60,7 +60,7 @@ def artist_dashboard(request):
     name =request.user.first_name or request.user.username
     body = f"""<p>Welcome, <b>{name}</b> 🎵</p>
     <p>Your releases go show here.</p>
-    <p><a href='https://wa.me/2349052332995?text=Hello%20Katapult,%20I%20want%20to%20submit%20my%20music'>Submit Your Music on WhatsApp</a></p>
+    <p><a href='/artist/upload/'>Upload Song</a></p>
     <p><a href='/artist/logout/'>Logout</a></p>"""
     return page(request, "Artist Dashboard", body)
 
