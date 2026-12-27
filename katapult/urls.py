@@ -3,14 +3,18 @@ from django.urls import path, include
 from django.http import HttpResponse
 from django.utils.html import escape
 
-from core.models import Post
+from core.models import Post, MusicSubmission
 from core.artist_views import artist_signup,artist_login, artist_dashboard, artist_logout, artist_upload
 
 def home(request):
     posts_html=''
     for p in Post.objects.all():
         posts_html+="<div style='background:#111;color:#fff;padding:15px;margin:15px;border-radius:12px;text-align:left'><h2 style='color:#f5c518'>"+escape(p.title)+"</h2><p>"+escape(p.content)+"</p></div>"
-    
+    releases_html=''
+    for m in MusicSubmission . objects . filter(status='Approved') . order_by('-created_at')[:20]:
+        cover="<img src='"+m . cover . url+"' style='width:100%;border-radius:10px'>" if m . cover else ""
+        audio="<audio controls style='width:100%' src='"+m . audio . url+"'></audio>" if m . audio else ""
+        releases_html+="<div style='background:#111;color:#fff;padding:15px;margin:15px;border-radius:12px;text-align:left'>"+cover+"<h2 style='color:#f5c518'>"+escape(m . title)+"</h2><p>"+escape(m . artist)+" - "+escape(m . genre)+"</p>"+audio+"</div>"
     html = """
     <html><head><meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Katapult Music - Distribute Your Music Worldwide</title>
@@ -38,7 +42,7 @@ def home(request):
     <p><a href='/admin/' style='color:#ff6a00'>Admin</a> | <a href='/api/' style='color:#ff6a00'>API</a></p>
     </body></html>
     """
-    return HttpResponse(html.replace('<p>WhatsApp:',posts_html+'<p>WhatsApp:'))
+    return HttpResponse(html.replace('<p>WhatsApp:',posts_html+releases_html+'<p>WhatsApp:'))
 
 urlpatterns = [
     path('', home),
