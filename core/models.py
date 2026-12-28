@@ -27,6 +27,7 @@ class MusicSubmission(models.Model):
     audio = models.FileField(upload_to="submissions/audio/", storage=VideoMediaCloudinaryStorage())
     cover = models.ImageField(upload_to="submissions/covers/", blank=True, null=True)
     status = models.CharField(max_length=20, default="Pending")
+    plan = models.CharField(max_length=10, choices=[("FREE","FREE"),("PRO","PRO")], default="FREE")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
