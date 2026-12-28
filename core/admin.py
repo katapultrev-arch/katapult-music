@@ -6,6 +6,6 @@ admin.site.register(Post)
 
 @admin.register(MusicSubmission)
 class MusicSubmissionAdmin(admin.ModelAdmin):
-    list_display = ("title", "artist", "status", "created_at")
-    list_filter = ("status",)
+    list_display = ("title", "artist", "status", "plan", "created_at")
+    list_filter = ("status", "plan")
     search_fields = ("title", "artist__username")
