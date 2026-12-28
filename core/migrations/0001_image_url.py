@@ -12,7 +12,8 @@ class Migration(migrations.Migration):
             name="Profile",
             fields=[
                 ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
-                ("bio", models.TextField(blank=True, default="")),
+                ("bio", models.TextField(blank=True)),
+("avatar", models.ImageField(blank=True, null=True, upload_to="avatars/")),
                 ("created_at", models.DateTimeField(auto_now_add=True)),
                 ("updated_at", models.DateTimeField(auto_now=True)),
                 ("user", models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
@@ -24,9 +25,11 @@ class Migration(migrations.Migration):
                 ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
                 ("title", models.CharField(blank=True, default="", max_length=200)),
                 ("content", models.TextField(blank=True, default="")),
-                ("image_url", models.URLField(blank=True, default="")),
-                ("created_at", models.DateTimeField(auto_now_add=True)),
-                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("image", models.ImageField(blank=True, null=True, upload_to="posts/")),
+‎
+‎
+                ("created_at",
+                models.DateTimeField(auto_now_add=True)),
                 ("author", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
             ],
         ),
