@@ -21,7 +21,8 @@ class Post(models.Model):
         return self.title or f"Post {self.id}"
 
 class MusicSubmission(models.Model):
-    artist = models.ForeignKey(User, on_delete=models.CASCADE, related_name="submissions")
+    artist = models.ForeignKey(User, on_delete=models.CASCADE, related_name="submissions",
+null=True,blank= True)
     title = models.CharField(max_length=200)
     genre = models.CharField(max_length=100, blank=True, default="")
     audio = models.FileField(upload_to="submissions/audio/", storage=VideoMediaCloudinaryStorage())
@@ -31,4 +32,4 @@ class MusicSubmission(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.title} - {self.artist.username}"
+        return f"{self.title} - {self.artist}"
