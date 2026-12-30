@@ -30,6 +30,9 @@ null=True,blank= True)
     status = models.CharField(max_length=20, default="Pending")
     plan = models.CharField(max_length=10, choices=[("FREE","FREE"),("PRO","PRO")], default="FREE")
     created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    isrc = models.CharField(max_length=12, unique=True, null=True, blank=True)
+    upc = models.CharField(max_length=13, unique=True, null=True, blank=True)
 
     def __str__(self):
         return f"{self.title} - {self.artist}"
