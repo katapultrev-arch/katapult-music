@@ -57,9 +57,16 @@ def artist_login(request):
 @login_required(login_url="/artist/login/")
 def artist_dashboard(request):
     profile = Profile.objects.filter(user=request.user).first()
+    from core.models import MusicSubmission
+    songs = MusicSubmission.objects.filter(artist=request.user).order_by("-id")
+    releases = ""
+    for s in songs:
+        releases += f"<p><b>{s.title}</b><br>Status: {s.status}<br>ISRC: {s.isrc or 'Pending'}<br>UPC: {s.upc or 'Pending'}</p><hr>"
+    if not releases:
+        releases = "<p>No releases yet.</p>"
     name =request.user.first_name or request.user.username
     body = f"""<p>Welcome, <b>{name}</b> 🎵</p>
-    <p>Your releases go show here.</p>
+    <p>{releases}go show here.</p>
     <p><a href='/artist/upload/'>Upload Song</a></p>
     <p><a href='/artist/logout/'>Logout</a></p>"""
     return page(request, "Artist Dashboard", body)
