@@ -47,7 +47,7 @@ def login_view(request):
     return Response({'message': 'login ok', 'username': user.username})
 
 class MusicSubmissionViewSet(viewsets.ModelViewSet):
-    queryset = MusicSubmission.objects.all().order_by("-created_at")
+    queryset = MusicSubmission.objects.filter(status="Approved").order_by("-created_at")
     serializer_class = MusicSubmissionSerializer
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
     parser_classes = [MultiPartParser, FormParser]
