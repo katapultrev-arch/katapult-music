@@ -39,7 +39,6 @@ def home(request):
     <div class='card price'><h2>Label - ₦75,000 ($50)</h2><p>Multi-artist • Multiple releases • Label support</p></div>
     <div class='card'><h2>Why Katapult?</h2><p>✅ Fast delivery<br>✅ You keep 100% royalties<br>✅ Built for Naija artists</p></div>
     <p>WhatsApp: 0905 233 2995<br>katapultmusic.com</p>
-    <p><a href='/admin/' style='color:#ff6a00'>Admin</a> | <a href='/api/' style='color:#ff6a00'>API</a></p>
     </body></html>
     """
     return HttpResponse(html.replace('<p>WhatsApp:',posts_html+releases_html+'<p>WhatsApp:'))
