@@ -48,3 +48,72 @@ class MusicSubmission(models.Model):
 
     def __str__(self):
         return f"{self.title} - {self.artist}"
+
+class StreamPlay(models.Model):
+    listener = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="stream_plays"
+    )
+    song = models.ForeignKey(
+        MusicSubmission,
+        on_delete=models.CASCADE,
+        related_name="stream_plays"
+    )
+    started_at = models.DateTimeField(auto_now_add=True)
+    listened_seconds = models.PositiveIntegerField(default=0)
+    qualified = models.BooleanField(default=False)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["song", "started_at"]),
+            models.Index(fields=["listener", "started_at"]),
+        ]
+
+    def __str__(self):
+        return f"{self.song.title} - {self.listened_seconds}s"
+
+
+class Playlist(models.Model):
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="playlists"
+    )
+    name = models.CharField(max_length=150)
+    songs = models.ManyToManyField(
+        MusicSubmission,
+        blank=True,
+        related_name="playlists"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.name} - {self.owner.username}"
+
+
+class Favorite(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="music_favorites"
+    )
+    song = models.ForeignKey(
+        MusicSubmission,
+        on_delete=models.CASCADE,
+        related_name="favorites"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "song"],
+                name="unique_user_song_favorite"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} likes {self.song.title}"
